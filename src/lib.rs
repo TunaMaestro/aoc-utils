@@ -8,6 +8,7 @@ pub mod graph;
 pub mod grid;
 pub mod parse;
 pub mod union_find;
+pub mod const_queue;
 
 pub trait ResultExt<T> {
     fn into_inner(self) -> T;

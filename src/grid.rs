@@ -181,12 +181,15 @@ impl<C> Grid<C> {
     }
 
     pub fn adjacent(&self, src: Point) -> ArrayVec<(Point, &C), 4> {
-        UP_RIGHT_DOWN_LEFT
-            .iter()
-            .map(|&d| src + d)
+        Self::adjacent_points(src)
+            .into_iter()
             .filter(|&n| self.contains(n))
             .map(|p| (p, &self[p]))
             .collect()
+    }
+
+    pub fn adjacent_points(src: Point) -> ArrayVec<Point, 4> {
+        UP_RIGHT_DOWN_LEFT.iter().map(|&d| src + d).collect()
     }
 
     pub fn neighbours(&self, src: Point) -> ArrayVec<(Point, &C), 8> {
@@ -458,7 +461,6 @@ impl<'a, C> GridTrait for TransformGrid<'a, C> {
         for y in 0..self.dimension().y {
             for x in 0..self.dimension().x {
                 let p = Point::new(x, y);
-                dbg!(p, self.inverse_point(p));
                 s += &format!("{}", self[p]);
             }
             s += "\n";
