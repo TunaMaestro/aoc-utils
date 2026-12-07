@@ -18,6 +18,11 @@ impl<C> Grid<C> {
     fn idx(&self, y: usize, x: usize) -> usize {
         return y * self.width + x;
     }
+
+    pub fn inner(self) -> Vec<C>
+    {
+        self.inner
+    }
 }
 
 pub type Point = Point2<i32>;
